@@ -1,0 +1,323 @@
+/* General Wrapper Styling */
+.sft-tasks-wrapper {
+    font-family: Arial, sans-serif;
+    padding: 15px; /* Keeps content from touching edges */
+    position: relative; /* Required for positioning the add button */
+    padding-top: 50px; /* Make space for the button at the top */
+    /* background-color, border, border-radius, and margin are removed for page builder flexibility */
+}
+
+/* --- Dark Mode Specific Styles --- */
+.sft-tasks-wrapper.sft-dark-mode {
+    color: #f0f0f0; /* Retain text color for dark backgrounds */
+}
+
+/* --- Light Mode Specific Styles --- */
+.sft-tasks-wrapper.sft-light-mode {
+    color: #333; /* Retain text color for light backgrounds */
+}
+
+/* Add Task Button */
+.sft-add-task-button {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: #fff;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+    cursor: pointer;
+    border: none;
+    transition: background-color 0.3s ease;
+    z-index: 10;
+}
+
+/* Button background colors per theme */
+.sft-dark-mode .sft-add-task-button {
+    background-color: rgba(255, 255, 255, 0.1); /* Transparent gray */
+    color: #f0f0f0;
+}
+.sft-dark-mode .sft-add-task-button:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.sft-light-mode .sft-add-task-button {
+    background-color: #e0e0e0;
+    color: #555;
+}
+.sft-light-mode .sft-add-task-button:hover {
+    background-color: #d0d0d0;
+}
+
+
+.sft-add-task-button .dashicons {
+    font-size: 20px;
+    width: auto;
+    height: auto;
+    line-height: 1;
+}
+
+/* Category Header Styling */
+.sft-category-header {
+    font-size: 1.4em;
+    margin-top: 15px;
+    margin-bottom: 10px;
+    padding-bottom: 10px; /* Space between text and new border */
+    display: flex;
+    align-items: center;
+    font-weight: bold;
+}
+
+/* Header border color per theme */
+.sft-dark-mode .sft-category-header {
+    color: #f0f0f0;
+    border-bottom: 1px solid #4a4a4a; /* Subtle divider like the example */
+}
+.sft-light-mode .sft-category-header {
+    color: #333;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+
+.sft-category-header .dashicons {
+    font-size: 1em;
+    width: 1em;
+    height: 1em;
+    margin-right: 8px;
+    color: inherit;
+}
+
+/* Task List Styling */
+.sft-tasks-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sft-tasks-list li.sft-task-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 5px; /* Adjust padding slightly */
+    cursor: pointer;
+}
+
+/* Task item border color per theme (the divider between tasks) */
+.sft-dark-mode .sft-tasks-list li.sft-task-item {
+    border-bottom: 1px solid #3a3a3a; /* Very subtle divider */
+}
+
+.sft-light-mode .sft-tasks-list li.sft-task-item {
+    border-bottom: 1px solid #eee;
+}
+
+.sft-tasks-list li.sft-task-item:last-child {
+    border-bottom: none;
+}
+
+.sft-task-checkbox-wrap {
+    flex-shrink: 0;
+    margin-right: 10px;
+}
+
+.sft-task-completion-toggle {
+    width: 20px;
+    height: 20px;
+}
+
+.sft-task-content {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+}
+
+.sft-task-content .sft-task-title {
+    font-weight: normal; /* Changed from bold to normal for a cleaner look */
+    margin-right: 8px;
+}
+
+.sft-task-item .sft-task-icon {
+    margin-right: 8px;
+    color: inherit;
+}
+
+.sft-task-item.sft-completed .sft-task-title,
+.sft-task-item.sft-completed .sft-task-due-date {
+    text-decoration: line-through;
+    color: #888;
+}
+
+.sft-no-tasks-message {
+    text-align: center;
+    color: #777;
+    padding: 20px;
+}
+
+/* Priority styling */
+.sft-priority-low {
+    /* No specific color */
+}
+.sft-priority-medium .sft-task-title {
+    color: #f39c12;
+}
+.sft-priority-high .sft-task-title {
+    color: #e74c3c;
+}
+
+.sft-task-priority {
+    display: none;
+}
+
+/* Overdue styling */
+.sft-task-due-date.sft-overdue {
+    color: #e74c3c;
+    font-weight: bold;
+}
+
+/* --- MODAL STYLING UPDATES --- */
+
+.sft-modal {
+    display: none;
+    position: fixed;
+    z-index: 1001;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.7); /* Darker overlay */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.sft-modal.sft-hide {
+    display: none;
+}
+
+.sft-modal.sft-show {
+    display: flex;
+}
+
+/* Modal Content Box */
+.sft-modal-content {
+    background-color: #2D2D2D; /* Dark background */
+    color: #f0f0f0; /* Light text */
+    padding: 25px;
+    border: 1px solid #444; /* Subtle border */
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    border-radius: 12px;
+    position: relative;
+}
+
+/* Modal Title */
+#sft-modal-title {
+    color: #f0f0f0; /* Ensure title is light */
+    margin-top: 0;
+}
+
+/* Close button */
+.sft-modal-close-button {
+    color: #aaa;
+    font-size: 28px;
+    font-weight: bold;
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.sft-modal-close-button:hover,
+.sft-modal-close-button:focus {
+    color: #fff;
+}
+
+/* Form Styling */
+.sft-form-group {
+    margin-bottom: 15px;
+}
+
+.sft-form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #f0f0f0; /* Light label text */
+}
+
+/* Inputs and Selects */
+.sft-form-group input[type="text"],
+.sft-form-group input[type="date"],
+.sft-form-group select {
+    width: 100%;
+    padding: 12px; /* Increased padding for more height */
+    margin: 0;
+    border: 1px solid #555;
+    border-radius: 6px;
+    box-sizing: border-box;
+    background-color: #3a3a3a; /* Darker input background */
+    color: #f0f0f0; /* Light input text */
+    font-size: 16px; /* Ensure font is large enough */
+}
+
+.sft-form-group input::placeholder {
+    color: #999;
+    opacity: 1;
+}
+
+.sft-form-group input[type="checkbox"] {
+    margin-right: 8px;
+    width: auto; /* override 100% width for checkbox */
+}
+
+/* Save Button */
+.sft-modal-save-button {
+    background-color: #555; /* A medium gray for contrast */
+    color: #fff; /* White text */
+    padding: 12px 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.sft-modal-save-button:hover {
+    background-color: #666;
+}
+
+body.sft-modal-open {
+    overflow: hidden;
+}
+
+/* Media query for smaller screens */
+@media (max-width: 600px) {
+    .sft-modal-content {
+        padding: 20px;
+        width: 95%;
+    }
+
+    .sft-add-task-button {
+        width: 30px;
+        height: 30px;
+        font-size: 18px;
+        top: 8px;
+        right: 8px;
+    }
+
+    .sft-add-task-button .dashicons {
+        font-size: 18px;
+    }
+
+    .sft-tasks-wrapper {
+        padding-top: 45px;
+    }
+}
